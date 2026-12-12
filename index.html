@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — التوتر السطحي والخاصية الشعرية</title>
+<style>
+  :root{--bg:#0f1720;--card:#16222e;--line:#27394a;--ink:#e8eef4;--dim:#9db0c2;--ok:#3ddc97;--bad:#ff6b6b;--accent:#4aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;padding:20px 14px 60px}
+  header{max-width:900px;margin:0 auto 22px}
+  h1{font-size:1.5rem;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.95rem;margin:0}
+  main{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.1rem;margin:0 0 4px}
+  .hint{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:5px}
+  input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c141c;color:var(--ink);font-size:1rem;font-family:inherit}
+  input.ltr{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace}
+  button{margin-top:14px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  button.ghost{background:#2f4a63;color:var(--ink)}
+  .out{margin-top:14px;font-size:.98rem}
+  .out table{width:100%;border-collapse:collapse}
+  .out td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+  .out td:first-child{color:var(--dim);width:52%}
+  .err{color:var(--bad)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Consolas","Courier New",monospace}
+  code{background:#0c141c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:"Consolas","Courier New",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  footer{max-width:900px;margin:26px auto 0;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>التوتر السطحي والخاصية الشعرية</h1>
+  <p class="sub">قوة التوتر السطحي على سلك في غشاء، والتوتر نفسه من القوة، وارتفاع السائل في أنبوبة شعرية، والضغط الزائد داخل فقاعة أو قطرة، والطاقة اللازمة لسطح جديد. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>١) سلك في غشاء</h2>
+    <p class="hint">الغشاء له سطحان، فالقوة = <code>2 T L</code>. مثال: سلك طوله <code>5</code> سم وتوتر سطحي <code>0.072</code> نيوتن لكل متر.</p>
+    <div class="row">
+      <div><label for="len">طول السلك (cm)</label><input id="len" class="ltr" value="5" autocomplete="off"></div>
+      <div><label for="ten">التوتر السطحي (N/m)</label><input id="ten" class="ltr" value="0.072" autocomplete="off"></div>
+    </div>
+    <button id="btnWire" type="button">احسب القوة</button>
+    <button id="btnBack" type="button" class="ghost">التوتر من القوة</button>
+    <div class="out" id="wireout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢) الخاصية الشعرية</h2>
+    <p class="hint">الارتفاع = <code>2 T cosθ / (ρ g r)</code>. مثال: ماء توتره <code>0.072</code> وزاوية تلامسه <code>0</code> وكثافته <code>1000</code> في أنبوبة نصف قطرها <code>0.5</code> ملليمتر.</p>
+    <div class="row">
+      <div><label for="ct">التوتر السطحي (N/m)</label><input id="ct" class="ltr" value="0.072" autocomplete="off"></div>
+      <div><label for="ang">زاوية التلامس (درجة)</label><input id="ang" class="ltr" value="0" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="rho">كثافة السائل (kg/m^3)</label><input id="rho" class="ltr" value="1000" autocomplete="off"></div>
+      <div><label for="rad">نصف قطر الأنبوبة (mm)</label><input id="rad" class="ltr" value="0.5" autocomplete="off"></div>
+    </div>
+    <button id="btnCap" type="button">احسب الارتفاع</button>
+    <div class="out" id="capout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) الضغط الزائد</h2>
+    <p class="hint">فقاعة صابون لها سطحان فتكون <code>4 T / r</code>، والقطرة سطح واحد فتكون <code>2 T / r</code>. مثال: نصف قطر <code>20</code> ملليمتر وتوتر <code>0.025</code>.</p>
+    <div class="row">
+      <div><label for="pt">التوتر السطحي (N/m)</label><input id="pt" class="ltr" value="0.025" autocomplete="off"></div>
+      <div><label for="pr">نصف القطر (mm)</label><input id="pr" class="ltr" value="20" autocomplete="off"></div>
+    </div>
+    <label for="kind" style="margin-top:12px">النوع</label>
+    <select id="kind">
+      <option value="soap">فقاعة صابون في الهواء (سطحان)</option>
+      <option value="drop">قطرة أو فقاعة داخل سائل (سطح واحد)</option>
+    </select>
+    <button id="btnPress" type="button">احسب الضغط</button>
+    <div class="out" id="pressout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤) طاقة سطح جديد</h2>
+    <p class="hint">الطاقة = <code>T × ΔA</code>. مثال: <code>10</code> سنتيمتر مربع وتوتر <code>0.072</code>.</p>
+    <div class="row">
+      <div><label for="et">التوتر السطحي (N/m)</label><input id="et" class="ltr" value="0.072" autocomplete="off"></div>
+      <div><label for="ea">المساحة (cm^2)</label><input id="ea" class="ltr" value="10" autocomplete="off"></div>
+    </div>
+    <button id="btnEnergy" type="button">احسب الطاقة</button>
+    <div class="out" id="energyout"></div>
+  </section>
+</main>
+<footer>Amer Karim — أداة التوتر السطحي والخاصية الشعرية. عجلة الجاذبية 9.81 متر لكل ثانية تربيع.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SurfaceTension;
+
+  function ltr(t) { return '<span class="ltr">' + t + '</span>'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function row(label, value) { return '<tr><td>' + label + '</td><td>' + value + '</td></tr>'; }
+  function fail(id, e) { document.getElementById(id).innerHTML = '<span class="err">' + esc(e.message || e) + '</span>'; }
+  function val(id) { return document.getElementById(id).value; }
+  function f(x, d) { return Number(x).toFixed(d === undefined ? 4 : d); }
+
+  function runWire() {
+    try {
+      var r = S.forceOnWire({ lengthCm: val('len'), tensionNm: val('ten') });
+      document.getElementById('wireout').innerHTML = '<table>' +
+        row('طول السلك', ltr(f(r.lengthM, 4) + ' m')) +
+        row('القوة على السلك', ltr(f(r.forceN, 5) + ' N')) +
+        row('بالملي نيوتن', ltr(f(r.forceMn, 3) + ' mN')) +
+        row('السبب', 'الغشاء سطحان، فالقوة ضعف حاصل الضرب') +
+        '</table>';
+    } catch (e) { fail('wireout', e); }
+  }
+
+  function runBack() {
+    try {
+      var r = S.tensionFromForce({ lengthCm: val('len'), forceN: 0.0072 });
+      document.getElementById('wireout').innerHTML = '<table>' +
+        row('القوة المستخدمة', ltr(f(0.0072, 5) + ' N')) +
+        row('التوتر السطحي', ltr(f(r.tensionNm, 5) + ' N/m')) +
+        '</table>';
+    } catch (e) { fail('wireout', e); }
+  }
+
+  function runCap() {
+    try {
+      var r = S.capillaryRise({ tensionNm: val('ct'), contactDeg: val('ang'), densityKgM3: val('rho'), radiusMm: val('rad') });
+      document.getElementById('capout').innerHTML = '<table>' +
+        row('نصف القطر', ltr(f(r.radiusM * 1000, 3) + ' mm')) +
+        row('الارتفاع', ltr(f(r.riseMm, 3) + ' mm')) +
+        row('بالمتر', ltr(f(r.riseM, 6) + ' m')) +
+        '</table>';
+    } catch (e) { fail('capout', e); }
+  }
+
+  function runPress() {
+    try {
+      var r = S.excessPressure({ tensionNm: val('pt'), radiusMm: val('pr'), soapBubble: val('kind') === 'soap' });
+      document.getElementById('pressout').innerHTML = '<table>' +
+        row('النوع', esc(r.kind)) +
+        row('نصف القطر', ltr(f(r.radiusM * 1000, 3) + ' mm')) +
+        row('الضغط الزائد', ltr(f(r.pressurePa, 4) + ' Pa')) +
+        '</table>';
+    } catch (e) { fail('pressout', e); }
+  }
+
+  function runEnergy() {
+    try {
+      var r = S.surfaceEnergy({ tensionNm: val('et'), areaCm2: val('ea') });
+      document.getElementById('energyout').innerHTML = '<table>' +
+        row('المساحة', ltr(f(r.areaM2, 6) + ' m^2')) +
+        row('الطاقة', ltr(f(r.energyJ, 6) + ' J')) +
+        '</table>';
+    } catch (e) { fail('energyout', e); }
+  }
+
+  document.getElementById('btnWire').addEventListener('click', runWire);
+  document.getElementById('btnBack').addEventListener('click', runBack);
+  document.getElementById('btnCap').addEventListener('click', runCap);
+  document.getElementById('btnPress').addEventListener('click', runPress);
+  document.getElementById('btnEnergy').addEventListener('click', runEnergy);
+  document.getElementById('ten').addEventListener('keydown', function (e) { if (e.key === 'Enter') runWire(); });
+  document.getElementById('rad').addEventListener('keydown', function (e) { if (e.key === 'Enter') runCap(); });
+  document.getElementById('pr').addEventListener('keydown', function (e) { if (e.key === 'Enter') runPress(); });
+  document.getElementById('ea').addEventListener('keydown', function (e) { if (e.key === 'Enter') runEnergy(); });
+
+  runWire();
+  runCap();
+  runPress();
+  runEnergy();
+}());
+</script>
+</body>
+</html>

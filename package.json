@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-surface-tension-and-capillarity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Surface tension and capillarity by Amer Karim: the force on a wire in a film, the tension behind it, the height a liquid climbs in a tube, the excess pressure in a bubble or a drop, and the energy of a new surface",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
